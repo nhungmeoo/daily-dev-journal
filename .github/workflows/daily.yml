@@ -9,7 +9,7 @@ jobs:
   log:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: |
           echo "- $(TZ=Asia/Ho_Chi_Minh date '+%Y-%m-%d %H:%M')" >> log.md
           git config user.name "nhungmeoo"
