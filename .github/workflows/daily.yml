@@ -1,0 +1,19 @@
+name: daily-log
+on:
+  schedule:
+    - cron: '17 2 * * *'   # 09:17 giờ VN mỗi ngày
+  workflow_dispatch:        # cho phép bấm chạy tay để thử
+permissions:
+  contents: write
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "- $(TZ=Asia/Ho_Chi_Minh date '+%Y-%m-%d %H:%M')" >> log.md
+          git config user.name "nhungmeoo"
+          git config user.email "163578361+nhungmeoo@users.noreply.github.com"
+          git add log.md
+          git commit -m "Daily log $(TZ=Asia/Ho_Chi_Minh date +%F)"
+          git push
